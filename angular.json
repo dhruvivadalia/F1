@@ -62,7 +62,8 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "F1:build"
+            "browserTarget": "F1:build",
+            "proxyConfig": "proxy.conf.json"
           },
           "configurations": {
             "production": {

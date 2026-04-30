@@ -1,0 +1,588 @@
+.track-detail-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+  animation: floatIn 0.6s ease-out;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─── BACK BUTTON ─────────────────────────────────────────────────────────────
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  .back-arrow { font-size: 1.2rem; transition: transform 0.3s; }
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    .back-arrow { transform: translateX(-4px); }
+  }
+}
+
+// ─── HERO ────────────────────────────────────────────────────────────────────
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 3.5rem;
+  margin-bottom: 2rem;
+  border-top: 3px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(225, 6, 0, 0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-text {
+    flex: 1;
+    z-index: 1;
+
+    .round-chip {
+      display: inline-block;
+      background: rgba(225, 6, 0, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .race-name {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .location {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      .sep { margin: 0 0.5rem; opacity: 0.4; }
+      .country { color: #fff; font-weight: 700; }
+    }
+
+    .race-date {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    .circuit-label {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.35);
+      font-style: italic;
+    }
+  }
+}
+
+// ─── CIRCUIT SPRITE WRAPPER ──────────────────────────────────────────────────
+.circuit-sprite-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+  max-width: 420px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // Pulsing glow aura
+  .aura {
+    position: absolute;
+    inset: -20px;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at center,
+      rgba(0, 120, 255, 0.18) 0%,
+      rgba(225, 6, 0, 0.08) 50%,
+      transparent 75%);
+    animation: auraPulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // CRT scanlines overlay
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  // Corner bracket decorations
+  .bracket {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--accent);
+    border-style: solid;
+    opacity: 0.7;
+    z-index: 4;
+
+    &.tl { top: 4px;  left: 4px;  border-width: 2px 0 0 2px; }
+    &.tr { top: 4px;  right: 4px; border-width: 2px 2px 0 0; }
+    &.bl { bottom: 4px; left: 4px;  border-width: 0 0 2px 2px; }
+    &.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+  }
+
+  // The actual circuit sprite element
+  .circuit-sprite {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    animation: floatImg 6s ease-in-out infinite;
+    // brightness boost so white circuit lines pop on the dark bg
+    filter: brightness(1.15) contrast(1.1) saturate(1.3);
+    // Subtle vignette around edges
+    box-shadow:
+      inset 0 0 40px rgba(0, 0, 0, 0.6),
+      0 0 30px rgba(0, 50, 200, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .sprite-label {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 3px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+}
+
+@keyframes auraPulse {
+  from { opacity: 0.6; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1.03); }
+}
+
+@keyframes floatImg {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+// ─── STATS BAR ───────────────────────────────────────────────────────────────
+.stats-bar {
+  display: flex;
+  align-items: stretch;
+  padding: 2.5rem 3rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0;
+
+  .stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0 2rem;
+
+    &.wide { flex: 2; }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+
+      &.record {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+    }
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    align-self: stretch;
+  }
+}
+
+// ─── MOST WINS ───────────────────────────────────────────────────────────────
+.most-wins-section {
+  .section-heading {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    .heading-icon { font-size: 1.5rem; }
+  }
+
+  .winners-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .winner-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.8rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateX(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    &.top {
+      border-left: 3px solid #FFD700;
+      background: rgba(255, 215, 0, 0.04);
+    }
+
+    .rank-icon {
+      font-size: 1.8rem;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .winner-info {
+      flex: 1;
+      .driver-name {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #fff;
+      }
+    }
+
+    .wins-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 60px;
+
+      .wins-num {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: var(--accent);
+        font-family: 'Outfit', sans-serif;
+        line-height: 1;
+      }
+
+      .wins-label {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+      }
+    }
+
+    .win-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+
+      .win-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), rgba(225, 6, 0, 0.25));
+        border-radius: 0 2px 2px 0;
+        transition: width 0.8s ease;
+      }
+    }
+  }
+}
+
+// ─── LOADING / STATES ────────────────────────────────────────────────────────
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  gap: 1.5rem;
+  color: var(--text-secondary);
+
+  &.compact {
+    padding: 2rem;
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.loading-spinner {
+  width: 48px; height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+
+  &.small { width: 24px; height: 24px; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.not-found, .no-data {
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-secondary);
+  h2 { color: #fff; margin-bottom: 1rem; }
+}
+
+// ─── RESPONSIVE ──────────────────────────────────────────────────────────────
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    padding: 2rem;
+    .race-name { font-size: 2.2rem; }
+  }
+
+  .circuit-sprite-wrapper {
+    width: 100%;
+    max-width: 100%;
+    height: 240px;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1.5rem;
+    .stat-divider { display: none; }
+    .stat-item { padding: 0; }
+  }
+
+  .winner-card { padding: 1.2rem 1.5rem; }
+}
+
+// ─── RACE WINNER HERO ────────────────────────────────────────────────────────
+.race-winner-section {
+  margin-bottom: 3.5rem;
+  animation: slideUp 0.8s ease-out;
+
+  .section-heading {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.8rem;
+  }
+}
+
+.winner-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem;
+  margin-top: 1rem;
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+
+  .winner-bg-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%; height: 150%;
+    background: radial-gradient(circle at center, rgba(225, 6, 0, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .corner-accents {
+    .corner {
+      position: absolute;
+      width: 30px; height: 30px;
+      border: 3px solid var(--accent);
+      opacity: 0.5;
+      &.tl { top: 15px; left: 15px; border-right: 0; border-bottom: 0; }
+      &.br { bottom: 15px; right: 15px; border-left: 0; border-top: 0; }
+    }
+  }
+
+  .winner-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .driver-portrait {
+    position: relative;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+
+    img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      transform: scale(1.1);
+      transition: transform 0.5s ease;
+    }
+
+    &:hover img { transform: scale(1.15); }
+
+    .team-color-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      z-index: 2;
+    }
+  }
+
+  .winner-details {
+    flex: 1;
+
+    .trophy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, #FFD700, #B8860B);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      
+      .trophy-icon { -webkit-text-fill-color: initial; }
+    }
+
+    .driver-name-hero {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      font-family: 'Outfit', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .team-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .results-grid {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.2rem 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+
+      .res-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+
+        .res-label {
+          font-size: 0.7rem;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          color: var(--text-secondary);
+          font-weight: 700;
+        }
+
+        .res-value {
+          font-size: 1.4rem;
+          font-weight: 800;
+          color: #fff;
+
+          &.highlight { color: #00FF88; }
+        }
+      }
+
+      .res-divider {
+        width: 1px; height: 30px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@media (max-width: 768px) {
+  .winner-hero {
+    padding: 2rem;
+    .winner-content {
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .driver-name-hero { font-size: 2.5rem; }
+    
+    .results-grid {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+}

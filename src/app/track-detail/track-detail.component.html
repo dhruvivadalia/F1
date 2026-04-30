@@ -1,0 +1,149 @@
+<section class="track-detail-page page-enter">
+
+  <!-- Back Button -->
+  <a class="back-btn" (click)="goBack()">
+    <span class="back-arrow">←</span> Back to Schedule
+  </a>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading track data…</p>
+  </div>
+
+  <!-- Not Found -->
+  <div class="not-found glass-panel" *ngIf="!loading && !race">
+    <h2>🏁 Track not found</h2>
+    <p>We couldn't locate this circuit in the 2026 calendar.</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="track-content" *ngIf="!loading && race">
+
+    <!-- Hero -->
+    <div class="hero glass-panel">
+      <div class="hero-text">
+        <span class="round-chip">Round {{ race.round }}</span>
+        <h1 class="race-name">{{ race.name }}</h1>
+        <p class="location">
+          <span class="city">{{ race.city }}</span>
+          <span class="sep">·</span>
+          <span class="country">{{ race.country }}</span>
+        </p>
+        <p class="race-date">📅 {{ race.date }}</p>
+        <p class="circuit-label">{{ race.circuit }}</p>
+      </div>
+      <div class="hero-image">
+        <div class="glow-ring"></div>
+        <img [src]="getTrackImage(race.circuitId)" [alt]="race.circuit + ' layout'" class="track-img"
+          onerror="this.style.opacity='0'" />
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar glass-panel" *ngIf="trackInfo">
+      <div class="stat-item">
+        <span class="stat-label">Circuit Length</span>
+        <span class="stat-value">{{ trackInfo.length }}</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">Total Turns</span>
+        <span class="stat-value">{{ trackInfo.turns }}</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">Race Laps</span>
+        <span class="stat-value">{{ trackInfo.laps }}</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item wide">
+        <span class="stat-label">Lap Record</span>
+        <span class="stat-value record">{{ trackInfo.record }}</span>
+      </div>
+    </div>
+
+    <!-- Race Result Section (Only if race is finished) -->
+    <div class="race-winner-section" *ngIf="raceWinner || winnerLoading">
+      <h2 class="section-heading">
+        <span class="heading-icon">🏁</span> 2026 Race Result
+      </h2>
+
+      <div class="loading-state compact glass-panel" *ngIf="winnerLoading">
+        <div class="loading-spinner small"></div>
+        <p>Retrieving race results…</p>
+      </div>
+
+      <div class="winner-hero glass-panel" *ngIf="!winnerLoading && raceWinner">
+        <div class="winner-bg-glow"></div>
+        <div class="corner-accents">
+          <div class="corner tl"></div>
+          <div class="corner br"></div>
+        </div>
+
+        <div class="winner-content">
+          <div class="driver-portrait">
+            <img [src]="f1Service.getDriverImage(raceWinner.driver)" [alt]="raceWinner.driver" #driverImg
+              (error)="driverImg.src = f1Service.getDriverFallbackSvg(raceWinner.driver, f1Service.getTeamColor(raceWinner.team))">
+            <div class="team-color-bar" [style.background]="f1Service.getTeamColor(raceWinner.team)"></div>
+          </div>
+
+          <div class="winner-details">
+            <div class="trophy-badge">
+              <span class="trophy-icon">🏆</span>
+              <span class="winner-label">P1 · WINNER</span>
+            </div>
+
+            <h3 class="driver-name-hero">{{ raceWinner.driver }}</h3>
+            <p class="team-subtitle">{{ raceWinner.team }}</p>
+
+            <div class="results-grid">
+              <div class="res-item">
+                <span class="res-label">Race Time</span>
+                <span class="res-value">{{ raceWinner.time }}</span>
+              </div>
+              <div class="res-divider"></div>
+              <div class="res-item">
+                <span class="res-label">Points Earned</span>
+                <span class="res-value highlight">+{{ raceWinner.points }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Most Wins Section -->
+    <div class="most-wins-section">
+      <h2 class="section-heading">
+        <span class="heading-icon">🏆</span> All-Time Most Wins at this Circuit
+      </h2>
+
+      <div class="loading-state compact" *ngIf="winnersLoading">
+        <div class="loading-spinner small"></div>
+        <p>Fetching historical winners…</p>
+      </div>
+
+      <div class="no-data glass-panel" *ngIf="!winnersLoading && topWinners.length === 0">
+        <p>No historical winner data available for this circuit yet.</p>
+      </div>
+
+      <div class="winners-list" *ngIf="!winnersLoading && topWinners.length > 0">
+        <div class="winner-card glass-panel" *ngFor="let w of topWinners; let i = index" [class.top]="i === 0">
+          <span class="rank-icon">{{ getRankIcon(i) }}</span>
+          <div class="winner-info">
+            <span class="driver-name">{{ w.name }}</span>
+          </div>
+          <div class="wins-badge">
+            <span class="wins-num">{{ w.wins }}</span>
+            <span class="wins-label">{{ w.wins === 1 ? 'Win' : 'Wins' }}</span>
+          </div>
+          <div class="win-bar">
+            <div class="win-bar-fill" [style.width.%]="(w.wins / topWinners[0].wins) * 100"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

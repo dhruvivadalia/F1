@@ -1,0 +1,96 @@
+/* Drivers Cards Premium Glow CSS */
+.racer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+}
+
+.racer-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  background: rgba(18, 18, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  
+  /* Initial subtle shadow */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  &:hover {
+    transform: translateY(-12px) scale(1.02);
+    /* Intensely glowing colored border overlay effect */
+    border: 1px solid var(--theme-color);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.8), 0 0 35px var(--theme-color);
+    background: rgba(18, 18, 20, 0.8);
+
+    .racer-image img { transform: scale(1.1); filter: brightness(1.2); }
+    .team-gradient { opacity: 0.8; height: 70%; }
+    .racer-number { color: rgba(255, 255, 255, 0.08); transform: translateY(-5px); }
+  }
+
+  .racer-number {
+    position: absolute;
+    top: 0px;
+    right: 15px;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 0;
+    font-family: 'Outfit';
+    transition: transform 0.5s ease;
+  }
+
+  .racer-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 20px 20px 0 0;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: all 0.6s ease;
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+    }
+    
+    .team-gradient {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(to top, var(--theme-color), transparent);
+      opacity: 0.2;
+      transition: all 0.5s;
+    }
+  }
+
+  .racer-details {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(10, 10, 12, 1) 40%, transparent);
+    margin-top: -50px;
+    
+    h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .team-name { color: var(--theme-color); font-size: 0.95rem; font-weight: 600; margin-bottom: 1.5rem; }
+    
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1rem;
+      
+      .stat {
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.2rem;
+        
+        .label { display: block; font-size: 0.75rem; color: var(--text-secondary); font-weight: 500; margin-bottom: 4px; letter-spacing: 1px; }
+      }
+    }
+  }
+}

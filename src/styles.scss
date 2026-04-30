@@ -1,1 +1,105 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Dynamic Team Colors */
+  --red-bull: #0600EF;
+  --mercedes: #00D2BE;
+  --ferrari: #E10600;
+  --mclaren: #FF8700;
+  --aston-martin: #229971;
+  --alpine: #0090FF;
+  --williams: #005AFF;
+  --haas: #FFFFFF;
+  --kick-sauber: #00E701;
+
+  /* Premium Global Dark Mode Colors */
+  --bg-primary: #000000;
+  --bg-secondary: #09090b;
+  --text-primary: #ffffff;
+  --text-secondary: #8a8a93;
+  --accent: #E10600;
+
+  /* Enhanced High-End Glassmorphism */
+  --glass-bg: rgba(20, 20, 22, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --glass-blur: blur(32px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  
+  /* Futuristic Tech Grid Overlay */
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 15% 30%, rgba(225, 6, 0, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(6, 0, 239, 0.1), transparent 45%);
+  background-size: 50px 50px, 50px 50px, 100% 100%, 100% 100%;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #fff, #555);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+}
+
+.loading-state {
+  text-align: center;
+  font-size: 1.5rem;
+  font-family: 'Outfit';
+  color: var(--text-secondary);
+  padding: 4rem;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.page-enter {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

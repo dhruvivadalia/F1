@@ -1,0 +1,86 @@
+<section class="hero-section page-enter">
+  <h2 class="section-title">AI Race Predictions</h2>
+
+  <div class="loading-state" *ngIf="loading">
+    Calculating algorithms based on live data...
+  </div>
+
+  <div *ngIf="!loading && wdcPrediction">
+    <!-- WDC -->
+    <div class="wdc-card glass-panel" style="margin-bottom: 3rem;">
+      <div class="wdc-info">
+        <h2>World Driver's Championship Prediction (Algorithmic)</h2>
+        <div class="champion-pred">
+          <h1 class="champion-name">{{ wdcPrediction.champion }}</h1>
+          <div class="prob-bar-container">
+            <div class="prob-bar" [style.width]="wdcPrediction.probability + '%'"></div>
+          </div>
+          <p class="prob-text">{{ wdcPrediction.probability }}% Win Probability</p>
+        </div>
+        <p class="runner-up">Runner up: {{ wdcPrediction.runnerUp }} ({{ wdcPrediction.runnerUpProb }}%)</p>
+      </div>
+      <div class="wdc-glow"></div>
+    </div>
+
+    <!-- AI Next Prediction -->
+    <h2 class="section-title" style="font-size: 1.5rem">Upcoming Race Win Probabilities</h2>
+    <div class="pred-cards">
+      <div class="pred-card glass-panel" *ngFor="let pred of predictions; let i = index">
+        <div class="rank-badge">{{ i === 0 ? '1ST' : i === 1 ? '2ND' : '3RD' }} PLACE</div>
+        <div class="pred-body">
+          <div class="winner">Win: <strong>{{ pred.name }}</strong></div>
+          <div class="prob-circle">
+            <svg viewBox="0 0 36 36" class="circular-chart">
+              <path class="circle-bg" d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="circle" [attr.stroke-dasharray]="pred.probability + ', 100'" d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <text x="18" y="20.35" class="percentage">{{ pred.probability }}%</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fan Poll Section -->
+    <div class="fan-poll-section glass-panel">
+      <div class="poll-header">
+        <h2 class="section-title">Fan Voice: 2026 WDC Champion</h2>
+        <p class="poll-sub">Select your pick for the championship title</p>
+      </div>
+
+      <!-- Voting Grid -->
+      <div class="candidates-grid" *ngIf="!userVote">
+        <div class="candidate-card" *ngFor="let driver of drivers" (click)="castVote(driver.name)">
+          <div class="driver-accent" [style.background]="f1Service.getTeamColor(driver.team)"></div>
+          <div class="candidate-info">
+            <span class="team-tag">{{ driver.team }}</span>
+            <h3 class="name">{{ driver.name }}</h3>
+          </div>
+          <button class="vote-btn">Cast Vote</button>
+        </div>
+      </div>
+
+      <!-- Results View -->
+      <div class="poll-results-view" *ngIf="userVote">
+        <div class="voted-banner">
+          <span class="check">✓</span> You voted for <strong>{{ userVote }}</strong>
+        </div>
+        <div class="results-list">
+          <div class="result-row" *ngFor="let driver of drivers | slice:0:5">
+            <div class="driver-box">
+              <span class="name">{{ driver.name }}</span>
+              <span class="pct">{{ getPollPercentage(driver.name) }}%</span>
+            </div>
+            <div class="vote-progress-bg">
+              <div class="vote-progress-fill" [style.width.%]="getPollPercentage(driver.name)"
+                [style.background]="f1Service.getTeamColor(driver.team)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

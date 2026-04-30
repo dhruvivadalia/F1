@@ -1,0 +1,17 @@
+<section class="news-section page-enter">
+  <h2 class="section-title">Latest Updates</h2>
+
+  <div class="loading-state" *ngIf="loading">
+    Loading news feed...
+  </div>
+
+  <div class="news-grid" *ngIf="!loading">
+    <a [href]="item.url || '#'" target="_blank" class="news-card glass-panel" style="text-decoration: none; display: block; color: inherit;" *ngFor="let item of news">
+      <div class="news-header">
+        <span class="f1-red" style="font-weight: 800; font-size: 0.8rem">BREAKING</span>
+        <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ item.date | date:'short' }}</span>
+      </div>
+      <h3 style="margin-top: 1rem;">{{ item.title }}</h3>
+    </a>
+  </div>
+</section>

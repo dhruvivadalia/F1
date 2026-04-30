@@ -1,0 +1,54 @@
+<div class="page-enter">
+  <div class="loading-state" *ngIf="loading">Retrieving Profiling Data...</div>
+
+  <div class="driver-profile-container" *ngIf="!loading && (fullDetails || standingDetails)">
+    <a routerLink="/drivers" class="back-btn">&larr; Back to Grid</a>
+
+    <div class="profile-card glass-panel" [style.--team-glow]="standingDetails?.teamColorVar || '#ffffff'">
+      <div class="profile-header">
+        
+        <div class="avatar-wrapper">
+          <img [src]="avatarSvg" class="driver-avatar" alt="Driver Avatar" (error)="avatarSvg = f1Service.getDriverFallbackSvg(fullDetails?.givenName + ' ' + fullDetails?.familyName, standingDetails?.teamColorVar)">
+          <div class="ambient-glow"></div>
+        </div>
+
+        <div class="header-info">
+          <h1>{{ fullDetails?.givenName || standingDetails?.name?.split(' ')[0] }} <strong>{{ fullDetails?.familyName || standingDetails?.name?.split(' ')[1] }}</strong></h1>
+          <h2 class="team-badge" [style.color]="standingDetails?.teamColorVar">{{ standingDetails?.team || 'Unknown Constructor' }}</h2>
+          <div class="huge-number">{{ standingDetails?.number || fullDetails?.permanentNumber || '00' }}</div>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="label">Championship Position</span>
+          <span class="value pos">P{{ standingDetails?.position || 'N/A' }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Total Points</span>
+          <span class="value">{{ standingDetails?.points || '0' }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Race Wins</span>
+          <span class="value">{{ standingDetails?.wins || '0' }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Nationality</span>
+          <span class="value text-val">{{ fullDetails?.nationality || 'N/A' }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Date of Birth</span>
+          <span class="value text-val">{{ fullDetails?.dateOfBirth || 'N/A' }}</span>
+        </div>
+        <div class="stat-box link-box" *ngIf="fullDetails?.url">
+          <a [href]="fullDetails.url" target="_blank" class="wiki-link">View Wiki &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="error-state" *ngIf="!loading && !fullDetails && !standingDetails">
+    Driver information classified or unavailable.
+  </div>
+</div>

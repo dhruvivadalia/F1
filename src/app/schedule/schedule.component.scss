@@ -1,0 +1,422 @@
+// ─── UPCOMING RACE HERO CARD ─────────────────────────────────────────────────
+.upcoming-hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 3rem;
+  padding: 2.5rem 3rem;
+  background: linear-gradient(135deg,
+    rgba(225, 6, 0, 0.12) 0%,
+    rgba(18, 18, 30, 0.95) 50%,
+    rgba(0, 30, 100, 0.12) 100%
+  );
+  border: 1px solid rgba(225, 6, 0, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(225, 6, 0, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(225, 6, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(225, 6, 0, 0.2),
+      0 30px 70px rgba(0, 0, 0, 0.7),
+      0 0 100px rgba(225, 6, 0, 0.12);
+
+    .hero-footer .chevron-right {
+      transform: translateX(6px);
+    }
+  }
+
+  // Pulsing radial glow background
+  .hero-bg-pulse {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%,
+      rgba(225, 6, 0, 0.1) 0%,
+      transparent 65%
+    );
+    animation: heroPulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // Subtle grid lines — futuristic HUD feel
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // Top bar: badge + round chip
+  .hero-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+
+    .next-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(225, 6, 0, 0.15);
+      border: 1px solid rgba(225, 6, 0, 0.5);
+      color: #ff4444;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: #ff3333;
+        border-radius: 50%;
+        animation: blink 1.2s ease-in-out infinite;
+        box-shadow: 0 0 8px rgba(255, 50, 50, 0.8);
+      }
+    }
+
+    .round-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+    }
+  }
+
+  // Main content: info + countdown side by side
+  .hero-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+
+    .hero-info {
+      flex: 1;
+
+      .hero-race-name {
+        font-size: 2.6rem;
+        font-weight: 900;
+        color: #fff;
+        font-family: 'Outfit', sans-serif;
+        line-height: 1.1;
+        margin-bottom: 0.8rem;
+        // Accent underline
+        background: linear-gradient(90deg, var(--accent), #ff8800);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-location {
+        font-size: 1.2rem;
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      .hero-circuit {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.3rem;
+        font-style: italic;
+      }
+
+      .hero-date {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+    }
+
+    // Live countdown
+    .hero-countdown {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+
+      .countdown-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text-secondary);
+        font-weight: 700;
+      }
+
+      .countdown-digits {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .digit-block {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.3rem;
+          background: rgba(0, 0, 0, 0.4);
+          border: 1px solid rgba(225, 6, 0, 0.25);
+          border-radius: 12px;
+          padding: 0.8rem 1.2rem;
+          min-width: 68px;
+
+          .digit {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #fff;
+            font-family: 'Outfit', monospace;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .unit {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            font-weight: 600;
+          }
+        }
+
+        .colon {
+          font-size: 2rem;
+          font-weight: 900;
+          color: var(--accent);
+          line-height: 1;
+          margin-bottom: 1rem;
+          animation: blink 1s ease-in-out infinite;
+        }
+      }
+    }
+  }
+
+  // Bottom CTA row
+  .hero-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
+
+    .view-track-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .chevron-right {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: transform 0.3s ease;
+    }
+  }
+}
+
+@keyframes heroPulse {
+  from { opacity: 0.7; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1.02); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+// ─── SUBSECTION HEADERS ───────────────────────────────────────────────────────
+.subsection {
+  margin-bottom: 2.5rem;
+
+  .subsection-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+// ─── SCHEDULE LIST ITEMS ─────────────────────────────────────────────────────
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .schedule-item {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    gap: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(18, 18, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid transparent;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(225, 6, 0, 0.04) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-left-color: var(--accent);
+      transform: translateX(6px);
+      background: rgba(22, 22, 26, 0.85);
+      box-shadow: -3px 0 20px rgba(225, 6, 0, 0.08);
+
+      &::after { opacity: 1; }
+      .chevron-icon { transform: translateX(4px); color: var(--accent); }
+    }
+
+    &:focus {
+      outline: none;
+      border-left-color: var(--accent);
+    }
+
+    // Past race dimmed variant
+    &.past-item {
+      opacity: 0.6;
+      &:hover { opacity: 1; }
+    }
+
+    .round-badge {
+      flex-shrink: 0;
+      background: rgba(225, 6, 0, 0.1);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      border: 1px solid rgba(225, 6, 0, 0.25);
+      font-size: 0.9rem;
+      font-family: 'Outfit', sans-serif;
+      min-width: 52px;
+      text-align: center;
+
+      &.past-badge {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-secondary);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .race-info {
+      flex: 1;
+
+      h4 {
+        font-size: 1.15rem;
+        margin-bottom: 0.25rem;
+        font-weight: 700;
+        color: #fff;
+        font-family: 'Outfit', sans-serif;
+      }
+
+      p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+      }
+
+      .location-tag {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    .completed-tag {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4caf80;
+      background: rgba(76, 175, 80, 0.1);
+      border: 1px solid rgba(76, 175, 80, 0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .chevron-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+  }
+}
+
+// ─── LOADING ─────────────────────────────────────────────────────────────────
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 5rem 2rem;
+  color: var(--text-secondary);
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ─── RESPONSIVE ──────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .upcoming-hero {
+    padding: 2rem 1.5rem;
+
+    .hero-main { flex-direction: column; }
+
+    .hero-info .hero-race-name { font-size: 1.8rem; }
+
+    .hero-countdown .countdown-digits {
+      gap: 0.3rem;
+
+      .digit-block {
+        min-width: 54px;
+        padding: 0.6rem 0.8rem;
+        .digit { font-size: 1.7rem; }
+      }
+    }
+  }
+
+  .schedule-item { padding: 1.2rem 1.2rem; }
+}

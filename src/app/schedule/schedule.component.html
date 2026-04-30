@@ -1,0 +1,117 @@
+<section class="schedule-section page-enter">
+  <h2 class="section-title">2026 Race Schedule</h2>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    Loading schedule…
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- ═══ UPCOMING RACE HERO CARD ═══ -->
+    <div class="upcoming-hero" *ngIf="upcomingRace" (click)="openTrack(upcomingRace)" role="button" tabindex="0" (keyup.enter)="openTrack(upcomingRace)">
+
+      <!-- Animated background pulse -->
+      <div class="hero-bg-pulse"></div>
+      <div class="hero-grid-lines"></div>
+
+      <!-- Next Race badge -->
+      <div class="hero-top-bar">
+        <span class="next-badge">
+          <span class="pulse-dot"></span>
+          NEXT RACE
+        </span>
+        <span class="round-chip">Round {{ upcomingRace.round }}</span>
+      </div>
+
+      <!-- Main info row -->
+      <div class="hero-main">
+        <div class="hero-info">
+          <h3 class="hero-race-name">{{ upcomingRace.name }}</h3>
+          <p class="hero-location">📍 {{ upcomingRace.city }}, {{ upcomingRace.country }}</p>
+          <p class="hero-circuit">{{ upcomingRace.circuit }}</p>
+          <p class="hero-date">🗓 {{ upcomingRace.date }}</p>
+        </div>
+
+        <!-- Countdown timer -->
+        <div class="hero-countdown">
+          <p class="countdown-label">Race Starts In</p>
+          <div class="countdown-digits">
+            <div class="digit-block">
+              <span class="digit">{{ pad(countdown.days) }}</span>
+              <span class="unit">Days</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="digit-block">
+              <span class="digit">{{ pad(countdown.hours) }}</span>
+              <span class="unit">Hours</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="digit-block">
+              <span class="digit">{{ pad(countdown.minutes) }}</span>
+              <span class="unit">Mins</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="digit-block">
+              <span class="digit">{{ pad(countdown.seconds) }}</span>
+              <span class="unit">Secs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Click prompt -->
+      <div class="hero-footer">
+        <span class="view-track-label">View Track Details</span>
+        <svg class="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- ═══ PAST RACES ═══ -->
+    <div class="subsection" *ngIf="pastRaces.length > 0">
+      <h3 class="subsection-title">Completed Races</h3>
+      <div class="schedule-list past">
+        <div class="schedule-item glass-panel past-item" *ngFor="let race of pastRaces" (click)="openTrack(race)"
+          role="button" tabindex="0" (keyup.enter)="openTrack(race)">
+          <div class="round-badge past-badge">R{{ race.round }}</div>
+          <div class="race-info">
+            <h4>{{ race.name }}</h4>
+            <p>{{ race.date }} · {{ race.circuit }}</p>
+            <span class="location-tag">📍 {{ race.city }}, {{ race.country }}</span>
+          </div>
+          <span class="completed-tag">✓ Completed</span>
+          <div class="chevron-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ REMAINING RACES ═══ -->
+    <div class="subsection" *ngIf="futureRaces.length > 0">
+      <h3 class="subsection-title">Remaining Races</h3>
+      <div class="schedule-list">
+        <div class="schedule-item glass-panel" *ngFor="let race of futureRaces" (click)="openTrack(race)" role="button"
+          tabindex="0" (keyup.enter)="openTrack(race)">
+          <div class="round-badge">R{{ race.round }}</div>
+          <div class="race-info">
+            <h4>{{ race.name }}</h4>
+            <p>{{ race.date }} · {{ race.circuit }}</p>
+            <span class="location-tag">📍 {{ race.city }}, {{ race.country }}</span>
+          </div>
+          <div class="chevron-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+</section>

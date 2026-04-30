@@ -1,0 +1,15 @@
+{
+  "/ergast": {
+    "target": "https://api.jolpica.net",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/ergast": ""
+    }
+  },
+  "/en/formula-1": {
+    "target": "https://www.gpblog.com",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

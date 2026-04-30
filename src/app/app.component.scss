@@ -1,0 +1,61 @@
+.glass-header {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.5rem 1.5rem;
+  z-index: 1000;
+  border-radius: 50px;
+  
+  /* Glossy Pill Styling */
+  background: rgba(15, 15, 17, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+
+  .logo {
+    display: flex;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-right: 1rem;
+    .f1-red { color: var(--accent); }
+    .hub-text { color: #fff; }
+  }
+  
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    
+    a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      transition: all 0.3s;
+      
+      &:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+      &.active { 
+        color: #000; 
+        background: #fff; 
+        box-shadow: 0 0 15px rgba(255,255,255,0.4);
+      }
+    }
+  }
+}
+
+.main-content {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}

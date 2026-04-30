@@ -1,0 +1,33 @@
+<section class="drivers-section page-enter">
+  <h2 class="section-title">2026 Driver Standings</h2>
+  
+  <div class="loading-state" *ngIf="loading">
+    Loading telemetry data...
+  </div>
+
+  <div class="racer-grid" *ngIf="!loading">
+    <div class="racer-card glass-panel" *ngFor="let driver of drivers" 
+         [routerLink]="['/driver', driver.id]"
+         [style.--theme-color]="driver.teamColorVar"
+         style="text-decoration: none;">
+         
+      <div class="racer-number">{{ driver.number || driver.position }}</div>
+      
+      <div class="racer-image">
+        <img [src]="driver.image" [title]="driver.name" [alt]="driver.name" (error)="driver.image = f1Service.getDriverFallbackSvg(driver.name, driver.teamColorVar)">
+        <div class="team-gradient"></div>
+      </div>
+      
+      <div class="racer-details">
+        <h3>{{ driver.name }}</h3>
+        <p class="team-name">{{ driver.team }}</p>
+        
+        <div class="stats-row">
+          <div class="stat"><span class="label">POS</span> P{{ driver.position }}</div>
+          <div class="stat"><span class="label">PTS</span> {{ driver.points }}</div>
+          <div class="stat"><span class="label">WINS</span> {{ driver.wins }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
